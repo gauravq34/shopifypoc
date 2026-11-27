@@ -1,0 +1,57 @@
+<section class="product-main page-width">
+  <div class="product-main__media">
+    {% if product.media.size > 0 %}
+      {% for media in product.media %}
+        <div class="product-media">
+          {% if media.media_type == 'image' %}
+            {{ media | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'lazy', alt: media.alt }}
+          {% else %}
+            {{ media | media_tag: image_size: '1200x', controls: true }}
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="image-placeholder" aria-hidden="true"><span>{{ product.title | escape }}</span></div>
+    {% endif %}
+  </div>
+  <div class="product-main__info">
+    {% if section.settings.show_vendor and product.vendor != blank %}<p class="eyebrow">{{ product.vendor | escape }}</p>{% endif %}
+    <h1>{{ product.title | escape }}</h1>
+    <div class="product-price" id="ProductPrice-{{ section.id }}">{{ product.selected_or_first_available_variant.price | money }}{% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %} <s>{{ product.selected_or_first_available_variant.compare_at_price | money }}</s>{% endif %}</div>
+    {% if product.description != blank %}<div class="product-description">{{ product.description }}</div>{% endif %}
+    {% form 'product', product, class: 'product-form' %}
+      {% unless product.has_only_default_variant %}
+        <label for="Variant-{{ section.id }}">Options</label>
+        <select id="Variant-{{ section.id }}" name="id">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+              {{ variant.title | escape }} — {{ variant.price | money }}{% unless variant.available %} (Sold out){% endunless %}
+            </option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {% endunless %}
+      <label for="Quantity-{{ section.id }}">Quantity</label>
+      <input id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1">
+      <button class="button button--full" type="submit" name="add" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+        {% if product.selected_or_first_available_variant.available %}Add to bag{% else %}Sold out{% endif %}
+      </button>
+      {{ form | payment_button }}
+      {% if form.errors %}<div class="form-message" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+    {% endform %}
+    {% if section.settings.show_share %}
+      <a class="text-link product-share" href="mailto:?subject={{ product.title | url_encode }}&body={{ shop.url | append: product.url | url_encode }}">Share this product</a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    { "type": "checkbox", "id": "show_share", "label": "Show share link", "default": true }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,10 @@
+{
+  "current": {
+    "color_background": "#f8f7f3",
+    "color_text": "#20231f",
+    "color_accent": "#436b52",
+    "color_surface": "#eeeee7",
+    "logo_width": 144
+  },
+  "presets": {}
+}

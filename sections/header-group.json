@@ -1,0 +1,14 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "announcement": "Thoughtful goods for everyday living",
+        "menu": "main-menu"
+      }
+    }
+  },
+  "order": ["header"]
+}

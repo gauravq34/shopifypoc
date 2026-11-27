@@ -1,0 +1,19 @@
+<article class="product-card">
+  <a class="product-card__link" href="{{ product.url }}">
+    <div class="product-card__image">
+      {% if product.featured_image != blank %}
+        {{ product.featured_image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 900px) 25vw, 50vw', loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
+      {% else %}
+        <div class="image-placeholder" aria-hidden="true"><span>{{ product.title | escape }}</span></div>
+      {% endif %}
+      {% unless product.available %}<span class="product-badge">Sold out</span>{% endunless %}
+    </div>
+    <div class="product-card__details">
+      <h3>{{ product.title | escape }}</h3>
+      <span class="price">
+        {% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s>{% endif %}
+        {{ product.price | money }}
+      </span>
+    </div>
+  </a>
+</article>

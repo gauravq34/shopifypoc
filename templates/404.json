@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "404",
+        "heading": "This page wandered off.",
+        "text": "<p>Sorry, we couldn't find what you were looking for.</p>",
+        "button_label": "Back to the shop"
+      }
+    }
+  },
+  "order": ["main"]
+}

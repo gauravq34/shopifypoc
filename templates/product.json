@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-product", "settings": {} },
+    "recommendations": { "type": "featured-collection", "settings": { "eyebrow": "KEEP EXPLORING", "heading": "You might also like" } }
+  },
+  "order": ["main", "recommendations"]
+}
